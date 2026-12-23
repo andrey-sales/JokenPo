@@ -27,7 +27,6 @@ Abra http://localhost:5050.
 - `app.py`: servidor e API
 - `gerar_site.py`: gera a versão do GitHub Pages
 - `templates/` e `static/`: interface
-- `JokePo.Py`: versão original, de terminal
 
 ## Publicação
 
