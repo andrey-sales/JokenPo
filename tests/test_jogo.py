@@ -1,8 +1,12 @@
+import tempfile
 import unittest
+from pathlib import Path
 from unittest.mock import patch
 
 from app import app
-from jogo import JOGADAS, Placar, definir_vencedor
+from gerar_site import gerar
+from jogo import (JOGADAS, MAX_HISTORICO, Placar, definir_vencedor, exportar,
+                  importar, novos_placares, responder)
 
 
 class RegrasTest(unittest.TestCase):
@@ -24,6 +28,14 @@ class RegrasTest(unittest.TestCase):
         self.assertEqual(placar.pontos, [3, 1])
         self.assertEqual([p["numero"] for p in placar.partidas], [1, 2])
 
+    def test_historico_guarda_so_as_ultimas_partidas(self):
+        placar = Placar()
+        for _ in range(MAX_HISTORICO + 5):
+            placar.registrar("quartzo", "quartzo")
+        self.assertEqual(len(placar.partidas), MAX_HISTORICO)
+        self.assertEqual(placar.partidas[-1]["numero"], MAX_HISTORICO + 5)
+        self.assertEqual(placar.pontos, [MAX_HISTORICO + 5] * 2)
+
 
 class ApiTest(unittest.TestCase):
     def setUp(self):
@@ -37,7 +49,7 @@ class ApiTest(unittest.TestCase):
             self.assertEqual(resposta.status_code, 200)
 
     def test_contra_pc_ignora_jogada2_do_navegador(self):
-        with patch("app.sortear_jogada", return_value="pergaminho"):
+        with patch("jogo.sortear_jogada", return_value="pergaminho"):
             dados = self.jogar(modo="pc", jogada1="quartzo", jogada2="podadeira").get_json()
         self.assertEqual(dados["partida"]["jogada2"], "pergaminho")
         self.assertEqual(dados["placar"]["pontos"], [0, 2])
@@ -69,6 +81,27 @@ class ApiTest(unittest.TestCase):
                       {"modo": [], "jogada1": {}}):
             with self.subTest(dados=dados):
                 self.assertEqual(self.cliente.post("/api/jogar", json=dados).status_code, 400)
+
+
+class SiteEstaticoTest(unittest.TestCase):
+    def test_exportar_e_importar_preserva_placares(self):
+        placares = novos_placares()
+        responder(placares, "jogar", {"modo": "dupla", "jogada1": "quartzo", "jogada2": "podadeira"})
+        self.assertEqual(importar(exportar(placares)), placares)
+
+    def test_importar_dados_estragados_comeca_do_zero(self):
+        for texto in ("", "x", "{}", "[]", '{"pc": 1, "dupla": 2}'):
+            with self.subTest(texto=texto):
+                self.assertEqual(importar(texto), novos_placares())
+
+    def test_site_usa_caminhos_relativos(self):
+        with tempfile.TemporaryDirectory() as pasta:
+            destino = Path(pasta) / "site"
+            gerar(destino)
+            html = (destino / "index.html").read_text(encoding="utf-8")
+            self.assertTrue((destino / "jogo.py").exists())
+        self.assertIn('src="static/navegador.js"', html)
+        self.assertNotIn('"/static/', html)
 
 
 if __name__ == "__main__":

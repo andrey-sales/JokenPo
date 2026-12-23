@@ -1,19 +1,19 @@
 tipoJogada = ["Quartzo", "Pergaminho", "Podadeira"]
-Jogador1 = [] # vetor jogador 1
-JogadorHumano = [] # vetor jogador humano
-Jogador2 = [] # vetor jogador 2
-JogadorPC=[] # vetor jogador pc
-VencedoresA=[] # vetor de vencedores no modo jogador x jogador
-VencedoresB=[] # vetor de vencedores no modo humano x pc
-placar=[0,0,0,0] # vetor de pontos
-decisao = 0 # variavel decisao dos jogadores
-NumeroPartidaPC = 0 # numeros de partidas contra o pc
-NumeroPartidaJogador = 0 # numero de partidas contra os jogadores
-jogo = True # manter o jogo on
-import random # importar random
-import os # importar clear
+Jogador1 = []
+JogadorHumano = []
+Jogador2 = []
+JogadorPC=[]
+VencedoresA=[]
+VencedoresB=[]
+placar=[0,0,0,0]
+decisao = 0
+NumeroPartidaPC = 0
+NumeroPartidaJogador = 0
+jogo = True
+import random
+import os
 clear = lambda:os.system('cls')
-def escolherJogada(numero,vetorS): # o jogador 1 e jogador 2 irao escolher um numero
+def escolherJogada(numero,vetorS):
     for contador in range(1,4,1):
         if numero == contador:
             escolhaJ = vetorS[contador-1]
@@ -22,42 +22,42 @@ def AcharIndice(Partida,vectorJogador,vectorTipo):
     for contador in range(len(vectorTipo)):
         if vectorJogador[Partida] == vectorTipo[contador]:
             return contador
-def compararJogada(partida,indiceJogador1,indiceJogador2,vetorTipoJogada): # compara os indices dos vetores escolhidos pelo jogador 1 e 2 
-    if indiceJogador1 != indiceJogador2 and indiceJogador1+indiceJogador2==1: # a soma destes indices determina em uma matriz o resultado do vencedor
-        return vetorTipoJogada[1] # 1 para pergaminho
+def compararJogada(partida,indiceJogador1,indiceJogador2,vetorTipoJogada):
+    if indiceJogador1 != indiceJogador2 and indiceJogador1+indiceJogador2==1:
+        return vetorTipoJogada[1]
     elif indiceJogador1 != indiceJogador2 and indiceJogador1+indiceJogador2==2:
-        return vetorTipoJogada[0] # 2 para quartizo
+        return vetorTipoJogada[0]
     elif indiceJogador1 != indiceJogador2 and indiceJogador1+indiceJogador2==3:
-        return vetorTipoJogada[2] # 3 para podadeira
-    else: # caso os valores dos indices sejam iguais havera empate.
+        return vetorTipoJogada[2]
+    else:
         return vetorTipoJogada[indiceJogador1]
-def DefinirVencedor(partida,tipoString,vetorJogador1,vetorJogador2,md): # Modulo de verificacao do vencedor
-    vencedorPartida = "" # String que retornara com o nome do vencedor
-    if vetorJogador1[partida] == tipoString and vetorJogador2[partida]==tipoString: # verificacao de empate
+def DefinirVencedor(partida,tipoString,vetorJogador1,vetorJogador2,md):
+    vencedorPartida = ""
+    if vetorJogador1[partida] == tipoString and vetorJogador2[partida]==tipoString:
         vencedorPartida = "Empate"
         return vencedorPartida
-    elif vetorJogador1[partida] == tipoString and vetorJogador2[partida]!=tipoString: # verificacao se o jogador 1 ganhou
+    elif vetorJogador1[partida] == tipoString and vetorJogador2[partida]!=tipoString:
         vencedorPartida = "Jogador 1"
         return vencedorPartida
-    else: # verificacao se o jogador 2 ganhou
-        if md==1: # se o modo de jogo for humano x humano
+    else:
+        if md==1:
             vencedorPartida = "Jogador 2"
             return vencedorPartida
-        else: # se o modo de jogo for humano x pc
+        else:
             vencedorPartida = "Jogador PC"
             return vencedorPartida
-def escolherModoDeJogo(Numero): # entrando com um numero natural para escolher humanoxhumano ou humanoxPC
+def escolherModoDeJogo(Numero):
     while(Numero!=1 and Numero !=2):
-        if Numero ==1: # para modo de jogo Humano x Humano
+        if Numero ==1:
             return 1
-        if Numero ==2: # para modo de jogo Humano x PC
+        if Numero ==2:
             return 2
-def GerarJogada(): # Gerador de Jogada Computador
-    numero = random.randrange(1,4,1) # Gera um numero Random para o pc
-    return numero # Retorna este numero
+def GerarJogada():
+    numero = random.randrange(1,4,1)
+    return numero
 def MenuEscolhaJogador(jogador):
     numero = 0
-    while(numero!=1 and numero !=2 and numero!=3): # escolha do jogador
+    while(numero!=1 and numero !=2 and numero!=3):
         print("Vez de Jogador  " + jogador)
         print("Digite:")
         print("1 - Quartzo")
@@ -66,74 +66,74 @@ def MenuEscolhaJogador(jogador):
         numero = int(input())
         clear()
     return numero
-def IncluirNoVetor(valor,vetorJogador,vetorTipo): # modulo para incluir valores nos vetores desejados
+def IncluirNoVetor(valor,vetorJogador,vetorTipo):
     vetorJogador.append(escolherJogada(valor,vetorTipo))
-def Vencer(PartidaNumero,vetorJogador1,vetorJogador2,vetorTipo,Md): # modulo para registrar os vencendores
+def Vencer(PartidaNumero,vetorJogador1,vetorJogador2,vetorTipo,Md):
  tipoGanhador = compararJogada(PartidaNumero,AcharIndice(PartidaNumero,vetorJogador1,vetorTipo),AcharIndice(PartidaNumero,vetorJogador2,vetorTipo),vetorTipo)
- if Md==1: # se modo for de humano x humano
+ if Md==1:
      VencedoresA.append(DefinirVencedor(PartidaNumero,tipoGanhador,vetorJogador1,vetorJogador2,Md))
- if Md==2: # se o modo for de humano x PC
+ if Md==2:
      VencedoresB.append(DefinirVencedor(PartidaNumero,tipoGanhador,vetorJogador1,vetorJogador2,Md))
-def SairJogo(valor): # modulo para alterar o modo de jogo
+def SairJogo(valor):
         print("")
         print("")
         print("Pressione Enter para jogar novamente")
         print("Sair do Jogo - Pressione 1")
         sair=input()
-        if sair=="1": # altera o modo jogo
+        if sair=="1":
             return 0
-        else: # mantem o modo de jogo
+        else:
             return valor
-def Pontuar(vence,plac,Md,numeroP): # pontuar os jogadores
-        if vence[numeroP]== "Jogador 1" and Md==1: # jogador 1
+def Pontuar(vence,plac,Md,numeroP):
+        if vence[numeroP]== "Jogador 1" and Md==1:
             plac[0]+=2
-        if vence[numeroP]== "Jogador 2" and Md==1: # jogador 2
+        if vence[numeroP]== "Jogador 2" and Md==1:
             plac[1]+=2
-        elif vence[numeroP]=="Jogador 1" and Md ==2: # jogador humano
+        elif vence[numeroP]=="Jogador 1" and Md ==2:
             plac[2]+=2
-        elif vence[numeroP] =="Jogador PC" and Md ==2: # jogador PC
+        elif vence[numeroP] =="Jogador PC" and Md ==2:
             plac[3]+=2
-        elif vence[numeroP] =="Empate" and Md ==1: # Jogador 1 e 2
+        elif vence[numeroP] =="Empate" and Md ==1:
             plac[0]+=1
             plac[1]+=1
-        elif vence[numeroP]=="Empate" and Md==2: # Jogador Humano e Pc
+        elif vence[numeroP]=="Empate" and Md==2:
             plac[2]+=1
             plac[3]+=1
-while(jogo): # inicializacao do jogo
+while(jogo):
     print("Quartzo, Pergaminho e Podadeira")
     print("Escolha o modo de jogo")
     print("")
     print("1 - Jogador X Jogador")
     print("2 - Jogador X PC")
     print("3 - Historico de jogos" )
-    modo = int(input()) # variavel para modo de jogo
+    modo = int(input())
     clear()
-    while modo ==1: # modo humano x humano
-        for contador in range(1,3,1): # escolher a opcaos dos jogadores 1 e 2
+    while modo ==1:
+        for contador in range(1,3,1):
             decisao =MenuEscolhaJogador(str(contador))
             if contador == 1:
                 IncluirNoVetor(decisao,Jogador1,tipoJogada)
             elif contador == 2:
                 IncluirNoVetor(decisao,Jogador2,tipoJogada)
-        Vencer(NumeroPartidaJogador,Jogador1,Jogador2,tipoJogada,modo) # determinar vencedor
+        Vencer(NumeroPartidaJogador,Jogador1,Jogador2,tipoJogada,modo)
         print("Jogador 1:" + Jogador1[NumeroPartidaJogador]+"   X  "+"Jogador 2:" + Jogador2[NumeroPartidaJogador])
         print("Ganhador:" + VencedoresA[NumeroPartidaJogador])
-        modo = SairJogo(modo) # perguntar se gostaria de jogar novamente
+        modo = SairJogo(modo)
         Pontuar(VencedoresA,placar,modo,NumeroPartidaJogador)
-        NumeroPartidaJogador+=1 # somar valor de partidas
-        clear() # limpar tela
+        NumeroPartidaJogador+=1
+        clear()
     while modo ==2:
-        decisao = MenuEscolhaJogador("1") # escolher opcao de jogador humano
-        IncluirNoVetor(decisao,JogadorHumano,tipoJogada) # incluir opcao no vetor
-        decisao =GerarJogada() # gerar a jogada do jogador PC
-        IncluirNoVetor(decisao,JogadorPC,tipoJogada) # incluir no vetor PC
-        Vencer(NumeroPartidaPC,JogadorHumano,JogadorPC,tipoJogada,modo) # Determinar Vencedor
+        decisao = MenuEscolhaJogador("1")
+        IncluirNoVetor(decisao,JogadorHumano,tipoJogada)
+        decisao =GerarJogada()
+        IncluirNoVetor(decisao,JogadorPC,tipoJogada)
+        Vencer(NumeroPartidaPC,JogadorHumano,JogadorPC,tipoJogada,modo)
         print("Jogador 1:" + JogadorHumano[NumeroPartidaPC]+"   X  "+"Jogador PC:" + JogadorPC[NumeroPartidaPC])
         print("Ganhador:" + VencedoresB[NumeroPartidaPC])
-        modo = SairJogo(modo) # Perguntar se gostaria de jogar novamente
+        modo = SairJogo(modo)
         Pontuar(VencedoresB,placar,modo,NumeroPartidaPC)
-        NumeroPartidaPC+=1 # Somar valores de partida
-        clear() # limpar tela
+        NumeroPartidaPC+=1
+        clear()
     while modo==3:
         print("JOGADOR X JOGADOR")
         print("-------")

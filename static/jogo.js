@@ -9,16 +9,17 @@ const botoesModo = document.querySelectorAll("[data-modo]");
 
 let modo = "pc";
 let placares = null;
-let jogadaGuardada = null; // jogada do Jogador 1 enquanto o Jogador 2 escolhe
+let jogadaGuardada = null;
 let ocupado = false;
 
-async function pedir(url, dados) {
+async function pedir(acao, dados) {
+  if (window.pedirNoNavegador) return window.pedirNoNavegador(acao, dados);
   const opcoes = dados && {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify(dados),
   };
-  const resposta = await fetch(url, opcoes);
+  const resposta = await fetch(`/api/${acao}`, opcoes);
   if (!resposta.ok) throw new Error(`Erro ${resposta.status}`);
   return resposta.json();
 }
@@ -94,7 +95,7 @@ async function escolher(jogada) {
     jogadaGuardada = jogada;
     mostrarCarta(1, null, "✓");
     $("aviso").textContent = "Jogador 2, sua vez";
-    document.activeElement?.blur(); // o foco no botão entregaria a jogada
+    document.activeElement?.blur();
     return;
   }
 
@@ -107,7 +108,7 @@ async function escolher(jogada) {
   $("mesa").classList.add("sorteando");
   try {
     const [{ partida, placar }] = await Promise.all([
-      pedir("/api/jogar", dados),
+      pedir("jogar", dados),
       new Promise((pronto) => setTimeout(pronto, DURACAO_SORTEIO)),
     ]);
     placares[modo] = placar;
@@ -120,7 +121,7 @@ async function escolher(jogada) {
     $("aviso").textContent = textoVencedor(partida.vencedor);
     desenharPlacar();
   } catch {
-    $("aviso").textContent = "Não deu para falar com o servidor. Jogue de novo.";
+    $("aviso").textContent = "Não deu para registrar a jogada. Jogue de novo.";
   } finally {
     jogadaGuardada = null;
     $("mesa").classList.remove("sorteando");
@@ -132,7 +133,7 @@ async function zerar() {
   if (!confirm("Zerar o placar e o histórico deste modo?")) return;
   bloquear(true);
   try {
-    placares[modo] = (await pedir("/api/zerar", { modo })).placar;
+    placares[modo] = (await pedir("zerar", { modo })).placar;
     novaRodada();
     desenharPlacar();
   } catch {
@@ -152,10 +153,11 @@ document.addEventListener("keydown", (evento) => {
 });
 
 bloquear(true);
-pedir("/api/estado")
+pedir("estado")
   .then((estado) => {
     placares = estado;
     bloquear(false);
+    novaRodada();
     desenharPlacar();
   })
   .catch(() => { $("aviso").textContent = "Não deu para carregar o jogo. Recarregue a página."; });

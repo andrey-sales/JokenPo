@@ -6,6 +6,9 @@
   <title>Quartzo, Pergaminho e Podadeira</title>
   <link rel="icon" href="data:,">
   <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  {%- if no_navegador %}
+  <script src="{{ url_for('static', filename='navegador.js') }}" defer></script>
+  {%- endif %}
   <script src="{{ url_for('static', filename='jogo.js') }}" defer></script>
 </head>
 <body>
@@ -59,7 +62,7 @@
       </div>
     </section>
 
-    <p class="aviso" id="aviso" role="status">Escolha sua jogada</p>
+    <p class="aviso" id="aviso" role="status">Carregando o jogo…</p>
 
     <div class="jogadas" role="group" aria-label="Jogadas">
       <button type="button" class="jogada quartzo" data-jogada="quartzo">
