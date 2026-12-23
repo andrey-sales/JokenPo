@@ -100,6 +100,7 @@ class SiteEstaticoTest(unittest.TestCase):
             gerar(destino)
             html = (destino / "index.html").read_text(encoding="utf-8")
             self.assertTrue((destino / "jogo.py").exists())
+            self.assertTrue((destino / "social-preview.png").exists())
         self.assertIn('src="static/navegador.js"', html)
         self.assertNotIn('"/static/', html)
 

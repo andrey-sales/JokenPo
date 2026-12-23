@@ -7,6 +7,15 @@
   <link rel="icon" href="data:,">
   <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
   {%- if no_navegador %}
+  <meta name="description" content="Um joken pô para jogar no navegador, contra o PC ou em dupla.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Quartzo, Pergaminho e Podadeira">
+  <meta property="og:description" content="Um joken pô para jogar no navegador, contra o PC ou em dupla.">
+  <meta property="og:url" content="https://andrey-sales.github.io/JokenPo/">
+  <meta property="og:image" content="https://andrey-sales.github.io/JokenPo/social-preview.png">
+  <meta property="og:image:width" content="1280">
+  <meta property="og:image:height" content="640">
+  <meta name="twitter:card" content="summary_large_image">
   <script src="{{ url_for('static', filename='navegador.js') }}" defer></script>
   {%- endif %}
   <script src="{{ url_for('static', filename='jogo.js') }}" defer></script>
@@ -21,7 +30,7 @@
       <path class="traco" d="M50 8 72 30 66 90H34L28 30ZM28 30 56 36 72 30M56 36 52 90M29.5 57 20 48 10 62 18 90H34M69 58 82 44 91 60 84 90H66"/>
     </symbol>
     <symbol id="i-pergaminho" viewBox="0 0 100 100">
-      <path class="claro" d="M24 18H76V82H24Z"/>
+      <path class="claro" d="M24 26H76V74H24Z"/>
       <rect class="medio" x="12" y="10" width="76" height="16" rx="8"/>
       <rect class="medio" x="12" y="74" width="76" height="16" rx="8"/>
       <path class="traco" d="M24 26V74M76 26V74M36 40H64M36 50H64M36 60H52"/>
@@ -33,7 +42,7 @@
       <path class="claro" d="M56 50C66 40 72 28 70 14 58 20 48 32 44 46Z"/>
       <path class="traco" d="M44 50C30 36 28 18 36 6 48 16 56 32 57 46ZM56 50C66 40 72 28 70 14 58 20 48 32 44 46"/>
       <path class="cabo" d="M46 52C34 62 28 74 27 90M54 52C66 62 72 74 73 90"/>
-      <circle class="medio" cx="50" cy="50" r="8"/>
+      <circle class="claro" cx="50" cy="50" r="8"/>
       <circle class="traco" cx="50" cy="50" r="8"/>
     </symbol>
   </svg>

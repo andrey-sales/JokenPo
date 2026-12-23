@@ -11,6 +11,7 @@ def gerar(destino=DESTINO):
     shutil.rmtree(destino, ignore_errors=True)
     shutil.copytree(RAIZ / "static", destino / "static")
     shutil.copy(RAIZ / "jogo.py", destino)
+    shutil.copy(RAIZ / ".github" / "social-preview.png", destino)
     app.config["NO_NAVEGADOR"] = True
     try:
         html = app.test_client().get("/").get_data(as_text=True)
