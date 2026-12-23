@@ -1,0 +1,83 @@
+:root {
+  --fundo: #dcebe4;
+  --mesa: #17413d;
+  --tinta: #14302d;
+  --suave: #46635f;
+  --branco: #fbfffd;
+  --quartzo: #f3a9c4;
+  --pergaminho: #f5c855;
+  --podadeira: #8fd07f;
+  font-family: ui-rounded, "SF Pro Rounded", "Nunito", system-ui, sans-serif;
+  color: var(--tinta);
+  background: var(--fundo);
+}
+* { box-sizing: border-box; margin: 0; }
+[hidden] { display: none !important; }
+button { font: inherit; color: inherit; border: 0; cursor: pointer; }
+button:focus-visible { outline: 3px solid var(--tinta); outline-offset: 3px; }
+
+main { max-width: 760px; margin: 0 auto; padding: 28px 16px 56px; }
+header { display: flex; flex-wrap: wrap; gap: 14px 24px; align-items: center; justify-content: space-between; margin-bottom: 20px; }
+h1 { font-size: 1.35rem; font-weight: 800; text-wrap: balance; }
+
+.modos { display: flex; padding: 4px; border-radius: 14px; background: #c3dad0; }
+.modos button { padding: 10px 16px; border-radius: 10px; background: none; font-weight: 700; font-size: .95rem; }
+.modos [aria-pressed="true"] { background: var(--branco); }
+
+.mesa { display: grid; grid-template-columns: 1fr 1fr; background: var(--mesa); color: var(--branco); border-radius: 24px; padding: 24px 12px; }
+.lado { display: grid; justify-items: center; }
+.lado + .lado { border-left: 2px dashed #3f6a65; }
+.nome { font-weight: 700; }
+.pontos { font-size: 2.6rem; font-weight: 800; line-height: 1.15; font-variant-numeric: tabular-nums; }
+.carta { display: grid; place-items: center; width: min(150px, 34vw); aspect-ratio: 1; margin: 12px 0 10px; border-radius: 22px; background: #23544f; color: #a9ccc5; font-size: 2.6rem; font-weight: 800; }
+.carta svg { width: 72%; height: 72%; }
+.legenda { min-height: 1.5em; font-weight: 700; }
+.venceu .carta { outline: 5px solid var(--branco); outline-offset: 4px; }
+.perdeu .carta { opacity: .55; }
+.sorteando .carta { animation: sacudir .23s ease-in-out 3; }
+@keyframes sacudir { 50% { transform: translateY(-16px) rotate(-3deg); } }
+
+.quartzo { background: var(--quartzo); }
+.pergaminho { background: var(--pergaminho); }
+.podadeira { background: var(--podadeira); }
+.claro { fill: #fff; }
+.medio { fill: #ffffff80; }
+.traco { fill: none; stroke: #14302d; stroke-width: 4; stroke-linejoin: round; stroke-linecap: round; }
+.cabo { fill: none; stroke: #14302d; stroke-width: 11; stroke-linecap: round; }
+
+.aviso { min-height: 1.4em; margin: 22px 0 16px; text-align: center; font-size: 1.5rem; font-weight: 800; line-height: 1.3; text-wrap: balance; }
+
+.jogadas { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+.jogada { display: grid; justify-items: center; align-content: start; gap: 2px; padding: 18px 8px 16px; border-radius: 20px; box-shadow: 0 5px 0 #14302d40; transition: transform .1s, box-shadow .1s; }
+.jogada svg { width: 72px; height: 72px; margin-bottom: 8px; }
+.jogada strong { font-size: 1.05rem; }
+.jogada span { font-size: .85rem; }
+.jogada:hover:enabled { transform: translateY(-3px); box-shadow: 0 8px 0 #14302d40; }
+.jogada:active:enabled { transform: translateY(4px); box-shadow: 0 1px 0 #14302d40; }
+.jogada:disabled { opacity: .6; cursor: default; }
+.dica { margin-top: 16px; text-align: center; font-size: .9rem; color: var(--suave); }
+@media (hover: none) { .dica { display: none; } }
+
+.historico { margin-top: 36px; }
+.historico-topo { display: flex; align-items: center; justify-content: space-between; min-height: 44px; }
+h2 { font-size: 1.1rem; }
+#zerar { padding: 10px 0; background: none; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+#vazio { color: var(--suave); }
+#partidas { list-style: none; padding: 0; max-height: 340px; overflow-y: auto; }
+#partidas li { display: grid; grid-template-columns: 2.5em 1fr auto; gap: 8px; padding: 11px 0; border-top: 1px solid #b2cdc2; }
+#partidas .numero { color: var(--suave); font-variant-numeric: tabular-nums; }
+#partidas strong { text-align: right; }
+
+@media (max-width: 480px) {
+  .modos { width: 100%; }
+  .modos button { flex: 1; padding-inline: 8px; }
+  .jogadas { gap: 8px; }
+  .jogada { padding-inline: 4px; }
+  .jogada svg { width: 56px; height: 56px; }
+  .jogada strong { font-size: .95rem; }
+  .jogada span { font-size: .78rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sorteando .carta { animation: none; }
+  .jogada { transition: none; }
+}
